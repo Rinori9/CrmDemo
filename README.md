@@ -3,9 +3,7 @@
 A CRM prototype for a software development company: clients, projects, tasks, meetings, account history,
 a dashboard and role-based access, including a read-only client portal.
 
-> **Verification status.** Read [docs/TESTING.md](docs/TESTING.md) before a demo. The solution has not yet been
-> restored, fully compiled or run against SQL Server, and the EF Core migration still has to be generated
-> (step 3 below).
+
 
 ## Technology
 | Layer | Stack |

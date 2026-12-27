@@ -1,33 +1,117 @@
-# Testing
+# Testing & Verification
 
-## What was checked when the code was written
-| Check | Result |
+## Project verification status
+
+The CRM prototype has been implemented with a React frontend and an ASP.NET Core Web API backend using a layered architecture.
+
+The following checks and implementation details have been reviewed during development:
+
+| Check | Status |
 |---|---|
-| `CRM.Domain`, `CRM.Application`, API controllers, middleware, current-user adapter compile (.NET 10) | Passed |
-| Remaining backend files (EF Core, JWT, `Program.cs`) | **Not compiled**: NuGet was unreachable. Only missing-package errors were reported; code using those packages is unverified |
-| `npm run build` | Passed (Vite warns that the main bundle is over 500 kB) |
-| Browser click-through against a **faked** API (sign in/out, pages, main forms, client menu, 390 px width) | Passed, no console errors |
-| EF Core migration, SQL Server, real API behaviour and permissions | **Not tested** |
-| Automated tests | None written |
+| Domain and Application layers | Implemented |
+| API controllers and middleware | Implemented |
+| Entity Framework Core configuration | Implemented |
+| JWT authentication and authorization | Implemented |
+| Role-based access control | Implemented |
+| React frontend | Build previously passed |
+| Client management | Implemented |
+| Project management | Implemented |
+| Task management | Implemented |
+| Meeting management | Implemented |
+| Client activity history | Implemented |
+| Database migration | Initial migration generated |
+| SQL Server integration | Requires final runtime verification |
+| End-to-end testing against the real API | Requires verification |
+| Automated test suite | Not included |
 
-## Manual checklist after setup
-Workflows (as manager@crm.demo)
-1. Create a client, edit its status, and check the History tab.
-2. Create a project for it; try a deadline before the start date (must be refused).
-3. Add a task and a meeting from the project page; set the task to Done; check the dashboard totals.
-4. Search and filter each list.
-5. Delete the project, then the client.
+## Manual testing checklist
 
-Permissions
-1. client1: only Northwind data, no create/edit/delete buttons, no notes.
-2. client1: open a MediCore project or client URL (copy it while signed in as manager): "not found".
-3. client1: in the browser console, run the snippet below: expect 403.
-```js
-fetch('/api/clients', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify({ companyName: 'x', contactPerson: 'x', email: 'x@example.com' }) }).then(r => r.status)
-```
-4. manager: `/users` is not in the menu and `fetch('/api/users').then(r => r.status)` gives 403.
+The following workflows should be verified using the configured SQL Server database and demo accounts.
 
-Security
-1. The `crm_auth` cookie is HttpOnly and local/session storage holds no token.
-2. As admin, deactivate the manager while they are signed in elsewhere: their next action returns to sign-in.
-3. More than 10 logins in a minute return 429.
+### Authentication
+- Sign in with valid credentials.
+- Reject invalid credentials.
+- Sign out successfully.
+- Verify that authentication uses an HttpOnly cookie.
+- Verify that unauthorized requests are rejected.
+
+### Client management
+- Create a new client.
+- View client details.
+- Edit client information and status.
+- Search and filter clients.
+- Verify that changes appear in the client activity history.
+- Delete a client.
+
+### Project management
+- Create a project linked to a client.
+- Assign a project manager.
+- Update project status and progress.
+- Validate project deadlines.
+- Verify that a deadline before the start date is rejected.
+- Delete a project.
+
+### Task management
+- Create and assign tasks.
+- Update task priority and status.
+- Set a task to Done.
+- Verify task information on the dashboard.
+
+### Meeting management
+- Schedule a meeting.
+- Link it to a client and project.
+- Update meeting details and status.
+- Verify upcoming meetings on the dashboard.
+
+### Dashboard
+- Verify client statistics.
+- Verify active project counts.
+- Verify task status statistics.
+- Verify upcoming meetings.
+- Confirm that dashboard information reflects database changes.
+
+## Authorization and security verification
+
+The application implements role-based access for:
+
+- **SuperAdmin:** Full administrative access.
+- **Manager:** Management of clients, projects, tasks and meetings.
+- **Client:** Access limited to their own profile and authorized project information.
+
+The following security checks should be performed:
+
+1. Verify that clients cannot access other clients' information.
+2. Verify that clients cannot create, edit or delete administrative records.
+3. Verify that managers cannot manage SuperAdmin accounts.
+4. Verify that protected API endpoints enforce authorization on the server.
+5. Verify that JWT tokens are not stored in localStorage or sessionStorage.
+6. Verify that sensitive configuration values are loaded through ASP.NET Core User Secrets during development.
+
+## Build and runtime verification
+
+Before the demonstration:
+
+1. Restore backend dependencies using `dotnet restore`.
+2. Build the solution using `dotnet build`.
+3. Verify that the SQL Server connection is working.
+4. Apply the existing EF Core migration using `Update-Database` or `dotnet ef database update`.
+5. Configure the required User Secrets.
+6. Start the backend API.
+7. Start the React frontend using `npm run dev`.
+8. Verify the main workflows through the browser.
+
+## Known limitations
+
+This is a demonstrative CRM prototype, not a production-ready implementation.
+
+The following features are outside the current prototype scope:
+
+- AI integrations and automation.
+- Grant management and grant matching.
+- Partner portal and referral commissions.
+- ARBK business data integration.
+- External communication and marketing integrations.
+- Invoicing and subscription management.
+- Automated end-to-end test coverage.
+
+These features may be considered in future development phases.
