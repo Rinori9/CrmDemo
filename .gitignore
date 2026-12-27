@@ -1,0 +1,17 @@
+# .NET
+**/bin/
+**/obj/
+.vs/
+
+# React
+**/node_modules/
+**/dist/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+
+# IDE
+.vscode/
